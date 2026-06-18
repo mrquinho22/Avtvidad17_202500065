@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-card">
+    <div>
+        <span class="eyebrow">Laboratorio MVC</span>
+        <h1>Sistema de control academico</h1>
+        <p class="lead-copy">Proyecto de practica construido con ASP.NET Core MVC para demostrar separacion de responsabilidades, rutas por convencion y controladores delgados.</p>
+    </div>
+    <div class="hero-actions">
+        <a class="btn btn-dark btn-lg" asp-controller="Estudiante" asp-action="Listar">Ir al listado</a>
+    </div>
+</section>
+
+<section class="row g-4">
+    <div class="col-md-4">
+        <article class="panel-card h-100">
+            <span class="badge-soft">Modelo</span>
+            <h2>Entidad pura</h2>
+            <p>La clase <code>Estudiante</code> solo representa datos del dominio: carne, nombre y promedio.</p>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="panel-card h-100">
+            <span class="badge-soft">Controlador</span>
+            <h2>Coordinacion HTTP</h2>
+            <p><code>EstudianteController</code> despacha peticiones, valida entrada minima y delega el almacenamiento.</p>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="panel-card h-100">
+            <span class="badge-soft">Vista</span>
+            <h2>Renderizado limpio</h2>
+            <p>Las vistas solo muestran datos y no contienen consultas SQL ni reglas centrales del negocio.</p>
+        </article>
+    </div>
+</section>

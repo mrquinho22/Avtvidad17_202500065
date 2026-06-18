@@ -1,0 +1,82 @@
+@model IReadOnlyList<ControlAcademicoMvc.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Listado de estudiantes";
+}
+
+<section class="hero-card">
+    <div>
+        <span class="eyebrow">ASP.NET Core MVC</span>
+        <h1>Control academico de estudiantes</h1>
+        <p class="lead-copy">Esta vista muestra el listado actual y permite registrar un nuevo estudiante usando un controlador delgado y una peticion JSON.</p>
+    </div>
+    <a class="btn btn-dark btn-lg" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+</section>
+
+<section class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel-card">
+            <div class="panel-header">
+                <div>
+                    <h2>Listado actual</h2>
+                    <p>Datos servidos desde la capa de aplicacion hacia la vista.</p>
+                </div>
+                <span class="badge-soft">@Model.Count estudiante(s)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Carne</th>
+                            <th>Nombre</th>
+                            <th>Promedio</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var estudiante in Model)
+                    {
+                        <tr>
+                            <td>@estudiante.Carne</td>
+                            <td>@estudiante.Nombre</td>
+                            <td>@estudiante.Promedio.ToString("0.0")</td>
+                            <td>
+                                <a class="btn btn-outline-dark btn-sm" asp-action="Historial" asp-route-id="@estudiante.Carne">Ver historial</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="panel-card">
+            <div class="panel-header">
+                <div>
+                    <h2>Registrar estudiante</h2>
+                    <p>El formulario envia JSON hacia <code>/Estudiante/Registrar</code>.</p>
+                </div>
+            </div>
+
+            <form id="registro-estudiante" class="vstack gap-3">
+                <div>
+                    <label class="form-label" for="carne">Carne</label>
+                    <input id="carne" name="carne" class="form-control" type="number" min="1" required />
+                </div>
+                <div>
+                    <label class="form-label" for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" class="form-control" type="text" required />
+                </div>
+                <div>
+                    <label class="form-label" for="promedio">Promedio</label>
+                    <input id="promedio" name="promedio" class="form-control" type="number" step="0.1" min="0" max="100" required />
+                </div>
+                <button class="btn btn-dark" type="submit">Registrar</button>
+            </form>
+
+            <div id="registro-resultado" class="status-box mt-3" hidden></div>
+        </div>
+    </div>
+</section>

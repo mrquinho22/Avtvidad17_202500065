@@ -1,0 +1,32 @@
+@model ControlAcademicoMvc.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Historial del estudiante";
+}
+
+<section class="panel-card narrow-card">
+    <span class="eyebrow">Detalle individual</span>
+    <h1>Historial academico</h1>
+    <p class="lead-copy">Vista generada por la accion <code>Historial</code> del controlador.</p>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>Carne</dt>
+            <dd>@Model.Carne</dd>
+        </div>
+        <div>
+            <dt>Nombre</dt>
+            <dd>@Model.Nombre</dd>
+        </div>
+        <div>
+            <dt>Promedio</dt>
+            <dd>@Model.Promedio.ToString("0.0")</dd>
+        </div>
+        <div>
+            <dt>Estado</dt>
+            <dd>@(Model.Promedio >= 61 ? "Aprobado" : "En riesgo")</dd>
+        </div>
+    </dl>
+
+    <a class="btn btn-dark" asp-action="Listar">Regresar al listado</a>
+</section>
